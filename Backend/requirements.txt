@@ -1,0 +1,36 @@
+# Core API Framework
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+
+# Database
+sqlalchemy[asyncio]>=2.0.0
+asyncpg>=0.29.0
+alembic>=1.13.0
+
+# Settings & Validation
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+
+# Security
+pyjwt>=2.8.0
+passlib[bcrypt]>=1.7.4
+python-multipart>=0.0.9
+
+# Async file I/O
+aiofiles>=23.2.1
+
+# Logging
+loguru>=0.7.2
+
+# ML / NLP
+sentence-transformers>=3.0.0
+
+# LLM
+langchain>=0.2.0
+langchain-community>=0.2.0
+langchain-core>=0.2.0
+langgraph>=0.1.0
+
+# (Optional – for voice interview WebRTC pipeline)
+# aiortc>=1.9.0
+# openai-whisper>=20231117

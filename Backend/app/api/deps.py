@@ -26,7 +26,6 @@ async def get_current_user(
             detail="Could not validate credentials",
         )
     
-    # Token sub is user ID. Need a get_user_by_id in user_service.
     from sqlalchemy.future import select
     stmt = select(User).where(User.id == token_data.sub)
     result = await db.execute(stmt)
@@ -37,6 +36,13 @@ async def get_current_user(
     if not user.is_active:
         raise HTTPException(status_code=400, detail="Inactive user")
     return user
+
+# Alias used by most endpoints — get_current_user already validates is_active
+async def get_current_active_user(
+    current_user: User = Depends(get_current_user),
+) -> User:
+    """Explicit alias for get_current_user (is_active already enforced above)."""
+    return current_user
 
 def require_role(role: str):
     def role_checker(current_user: User = Depends(get_current_user)):

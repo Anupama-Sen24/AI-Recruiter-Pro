@@ -11,6 +11,9 @@ AsyncSessionFactory = async_sessionmaker(
     class_=AsyncSession
 )
 
+# Alias used by interviews.py and audio_pipeline.py
+async_session_maker = AsyncSessionFactory
+
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
     """Dependency injection for database sessions."""
     async with AsyncSessionFactory() as session:
@@ -18,3 +21,4 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
             yield session
         finally:
             await session.close()
+

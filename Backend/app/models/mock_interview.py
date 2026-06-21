@@ -8,6 +8,8 @@ class MockInterview(Base, UUIDMixin):
 
     candidate_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("candidates.id", ondelete="CASCADE"), index=True)
     job_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("job_descriptions.id", ondelete="CASCADE"), index=True)
+    mode: Mapped[str] = mapped_column(String(50), nullable=False, default="Technical")
+    difficulty: Mapped[str] = mapped_column(String(50), nullable=False, default="Intermediate")
     status: Mapped[str] = mapped_column(String(50), default="InProgress") # InProgress, Completed
     completed_at: Mapped[str] = mapped_column(DateTime(timezone=True), nullable=True)
 

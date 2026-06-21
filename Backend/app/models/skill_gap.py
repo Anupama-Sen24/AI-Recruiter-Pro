@@ -12,3 +12,5 @@ class SkillGap(Base, UUIDMixin):
     missing_skills: Mapped[dict] = mapped_column(JSONB, nullable=True)
     transferable_skills: Mapped[dict] = mapped_column(JSONB, nullable=True)
     met_skills: Mapped[dict] = mapped_column(JSONB, nullable=True)
+    recommended_courses: Mapped[dict] = mapped_column(JSONB, nullable=True)
+    learning_roadmap: Mapped[dict] = mapped_column(JSONB, nullable=True)

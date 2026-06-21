@@ -10,6 +10,10 @@ class CandidateScore(Base, UUIDMixin):
     overall_match_score: Mapped[float] = mapped_column(Numeric(5, 2), nullable=False, index=True)
     skill_match_score: Mapped[float] = mapped_column(Numeric(5, 2), nullable=True)
     experience_match_score: Mapped[float] = mapped_column(Numeric(5, 2), nullable=True)
+    projects_score: Mapped[float] = mapped_column(Numeric(5, 2), nullable=True)
+    education_score: Mapped[float] = mapped_column(Numeric(5, 2), nullable=True)
+    certifications_score: Mapped[float] = mapped_column(Numeric(5, 2), nullable=True)
+    achievements_score: Mapped[float] = mapped_column(Numeric(5, 2), nullable=True)
     llm_justification: Mapped[str] = mapped_column(Text, nullable=True)
 
     # Relationships
