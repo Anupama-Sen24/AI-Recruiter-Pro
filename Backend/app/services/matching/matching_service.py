@@ -65,3 +65,41 @@ class MatchingService:
             "job_id": str(job.id),
             "match_score": match_score
         }
+
+    async def batch_match_resumes(self, job_id: uuid.UUID) -> list[dict]:
+        """
+        Retrieves all active resumes, generates similarity scores against the job,
+        and returns them.
+        """
+        job = await self._get_job(job_id)
+        if not job.embedding:
+            logger.info(f"Generating embedding for Job {job_id}")
+            job_text = f"Title: {job.title}\nDescription: {job.description}"
+            job.embedding = self.embedding_service.generate_embedding(job_text)
+            self.db.add(job)
+            await self.db.commit()
+
+        stmt = select(Resume)
+        result = await self.db.execute(stmt)
+        resumes = result.scalars().all()
+
+        results = []
+        for resume in resumes:
+            if not resume.raw_text:
+                continue
+            if not resume.embedding:
+                logger.info(f"Generating embedding for Resume {resume.id}")
+                resume.embedding = self.embedding_service.generate_embedding(resume.raw_text)
+                self.db.add(resume)
+            
+            match_score = self.embedding_service.calculate_match_percentage(resume.embedding, job.embedding)
+            results.append({
+                "candidate_id": str(resume.candidate_id),
+                "job_id": str(job.id),
+                "match_score": match_score
+            })
+
+        if resumes:
+            await self.db.commit()
+
+        return results

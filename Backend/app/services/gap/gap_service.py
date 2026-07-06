@@ -14,7 +14,13 @@ class GapService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def analyze_skill_gap(self, resume_id: uuid.UUID, job_id: uuid.UUID) -> GapAnalysisResponse:
+    async def analyze_skill_gap(
+        self,
+        resume_id: uuid.UUID,
+        job_id: uuid.UUID | None = None,
+        job_description: str | None = None,
+        current_user_id: uuid.UUID | None = None
+    ) -> GapAnalysisResponse:
         # 1. Fetch Resume
         stmt_resume = select(Resume).where(Resume.id == resume_id)
         res_resume = await self.db.execute(stmt_resume)
@@ -22,7 +28,13 @@ class GapService:
         if not resume:
             raise HTTPException(status_code=404, detail="Resume not found")
 
-        # 2. Fetch Job Description
+        # 2. Resolve or Fetch Job Description
+        if not job_id and job_description and current_user_id:
+            from app.services.matching.job_helper import get_or_create_job_description
+            job_id = await get_or_create_job_description(self.db, None, job_description, current_user_id)
+        elif not job_id:
+            raise HTTPException(status_code=400, detail="Either job_id or job_description must be provided.")
+
         stmt_job = select(JobDescription).where(JobDescription.id == job_id)
         res_job = await self.db.execute(stmt_job)
         job = res_job.scalar_one_or_none()

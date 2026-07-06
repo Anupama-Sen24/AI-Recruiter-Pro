@@ -1,10 +1,9 @@
-import uuid
 from typing import List
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.ext.asyncio import AsyncSession
-from loguru import logger
 
-from app.api.dependencies import get_current_active_user, get_db
+from app.api.deps import get_current_active_user
+from app.db.session import get_db
 from app.models.user import User
 from app.schemas.copilot_schema import CopilotQuery, CopilotResponse, ChatHistoryMessage
 from app.services.copilot.rag_service import CopilotService

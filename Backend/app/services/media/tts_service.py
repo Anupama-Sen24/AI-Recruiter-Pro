@@ -1,14 +1,21 @@
 import io
 import torch
 import numpy as np
-from TTS.api import TTS
 from loguru import logger
 import soundfile as sf
+
+try:
+    from TTS.api import TTS
+    tts_available = True
+except (ImportError, ModuleNotFoundError):
+    tts_available = False
 
 _model = None
 
 def get_tts_model():
     global _model
+    if not tts_available:
+        raise RuntimeError("Coqui TTS library is not installed.")
     if _model is None:
         logger.info("Loading Coqui TTS Model...")
         device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -18,6 +25,8 @@ def get_tts_model():
 
 class TTSService:
     def __init__(self):
+        if not tts_available:
+            raise RuntimeError("Coqui TTS library is not installed.")
         self.model = get_tts_model()
 
     def synthesize(self, text: str) -> np.ndarray:

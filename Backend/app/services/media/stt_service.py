@@ -1,11 +1,18 @@
-import whisper
 import numpy as np
 from loguru import logger
+
+try:
+    import whisper
+    stt_available = True
+except (ImportError, ModuleNotFoundError):
+    stt_available = False
 
 _model = None
 
 def get_whisper_model():
     global _model
+    if not stt_available:
+        raise RuntimeError("Whisper STT library is not installed.")
     if _model is None:
         logger.info("Loading Whisper STT Model (base)...")
         # Load the base model to balance speed and accuracy in real-time
@@ -14,6 +21,8 @@ def get_whisper_model():
 
 class STTService:
     def __init__(self):
+        if not stt_available:
+            raise RuntimeError("Whisper STT library is not installed.")
         self.model = get_whisper_model()
 
     def transcribe(self, audio_data: np.ndarray, sample_rate: int = 16000) -> str:

@@ -152,31 +152,60 @@ with col_form:
     st.markdown("</div>", unsafe_allow_html=True)
 
 # ── Feature pills ────────────────────────────────────────────────────────────
-st.markdown("<br><br>", unsafe_allow_html=True)
+# ─────────────────────────────────────────────────────────────
+# AI Modules
+# ─────────────────────────────────────────────────────────────
 
-features = [
-    ("🧠", "Semantic Matching", "all-MiniLM-L6-v2 embeddings"),
-    ("📊", "Candidate Ranking", "35% Skills · 25% Experience"),
-    ("🔍", "Skill Gap Analysis", "Courses + Roadmap"),
-    ("💬", "AI Mock Interview", "LangGraph + Llama 3"),
-    ("🎙️", "Voice Interview", "Whisper + Coqui TTS"),
-    ("🤖", "Recruiter Copilot", "RAG · FAISS · LangChain"),
-]
+st.markdown("<br>", unsafe_allow_html=True)
+st.subheader("🚀 AI Modules")
 
-cols = st.columns(len(features))
-for col, (icon, title, sub) in zip(cols, features):
-    with col:
-        st.markdown(
-            f"""
-            <div style="
-                background:#1c2128; border:1px solid #30363d;
-                border-radius:12px; padding:1.2rem; text-align:center;
-                transition: border-color 0.2s;
-            ">
-              <div style="font-size:1.8rem;">{icon}</div>
-              <div style="font-weight:700; font-size:0.9rem; margin:0.4rem 0 0.2rem;">{title}</div>
-              <div style="color:#8b949e; font-size:0.75rem;">{sub}</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+col1, col2, col3 = st.columns(3)
+col4, col5, col6 = st.columns(3)
+
+with col1:
+    st.page_link(
+        "pages/04_Semantic_Matching.py",
+        label="🧠 Semantic Matching",
+        icon="🧠",
+        use_container_width=True,
+    )
+
+with col2:
+    st.page_link(
+        "pages/03_Candidate_Ranking.py",
+        label="📊 Candidate Ranking",
+        icon="📊",
+        use_container_width=True,
+    )
+
+with col3:
+    st.page_link(
+        "pages/05_Skill_Gap_Analysis.py",
+        label="🔍 Skill Gap Analysis",
+        icon="🔍",
+        use_container_width=True,
+    )
+
+with col4:
+    st.page_link(
+        "pages/07_AI_Mock_Interview.py",
+        label="💬 AI Mock Interview",
+        icon="💬",
+        use_container_width=True,
+    )
+
+with col5:
+    st.page_link(
+        "pages/06_Resume_Summary.py",
+        label="📄 Resume Summary",
+        icon="📄",
+        use_container_width=True,
+    )
+
+with col6:
+    st.page_link(
+        "pages/08_Recruiter_Chatbot.py",
+        label="🤖 Recruiter Copilot",
+        icon="🤖",
+        use_container_width=True,
+    )

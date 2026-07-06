@@ -39,6 +39,9 @@ async def webrtc_offer(
     try:
         answer = await webrtc_manager.handle_offer(request.session_id, request.offer.model_dump())
         return answer
+    except RuntimeError as e:
+        logger.warning(f"WebRTC not available: {e}")
+        raise HTTPException(status_code=status.HTTP_501_NOT_IMPLEMENTED, detail=str(e))
     except Exception as e:
         logger.error(f"WebRTC Offer failed: {e}")
-        raise HTTPException(status_code=500, detail="Failed to establish WebRTC connection.")
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Failed to establish WebRTC connection.")

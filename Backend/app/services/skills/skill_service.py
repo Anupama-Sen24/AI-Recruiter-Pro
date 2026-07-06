@@ -16,7 +16,6 @@ from fastapi import HTTPException
 from loguru import logger
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
-from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from app.models.resume import Resume
 from app.models.candidate import Candidate

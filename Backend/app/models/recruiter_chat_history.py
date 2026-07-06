@@ -1,5 +1,5 @@
 import uuid
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy import ForeignKey, Text, String, DateTime, func
 from app.db.base import Base, UUIDMixin
 from datetime import datetime

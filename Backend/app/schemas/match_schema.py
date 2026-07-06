@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field
 import uuid
+from typing import Optional
 
 class MatchResponse(BaseModel):
     candidate_id: str
@@ -8,4 +9,8 @@ class MatchResponse(BaseModel):
 
 class MatchRequest(BaseModel):
     resume_id: uuid.UUID
-    job_id: uuid.UUID
+    job_id: Optional[uuid.UUID] = None
+    job_description: Optional[str] = None
+
+class BatchMatchRequest(BaseModel):
+    job_description: str

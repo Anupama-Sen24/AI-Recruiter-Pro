@@ -1,13 +1,20 @@
 import uuid
-from aiortc import RTCPeerConnection, RTCSessionDescription
 from loguru import logger
-from app.services.media.audio_pipeline import InterviewAudioTrack
+
+try:
+    from aiortc import RTCPeerConnection, RTCSessionDescription
+    from app.services.media.audio_pipeline import InterviewAudioTrack
+    webrtc_available = True
+except (ImportError, ModuleNotFoundError):
+    webrtc_available = False
 
 class WebRTCService:
     def __init__(self):
         self.pcs = set()
 
     async def handle_offer(self, session_id: uuid.UUID, offer: dict) -> dict:
+        if not webrtc_available:
+            raise RuntimeError("WebRTC dependencies are not installed.")
         """
         Handles the incoming WebRTC SDP offer from the browser.
         Sets up the RTCPeerConnection and the InterviewAudioTrack.

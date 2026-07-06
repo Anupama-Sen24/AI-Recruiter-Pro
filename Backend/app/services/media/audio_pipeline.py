@@ -1,9 +1,18 @@
 import asyncio
 import uuid
 import numpy as np
-from aiortc import MediaStreamTrack
-from av import AudioFrame
 from loguru import logger
+
+try:
+    from aiortc import MediaStreamTrack
+    from av import AudioFrame
+    aiortc_available = True
+except (ImportError, ModuleNotFoundError):
+    aiortc_available = False
+    class MediaStreamTrack:
+        pass
+    class AudioFrame:
+        pass
 
 from app.services.media.stt_service import STTService
 from app.services.media.tts_service import TTSService
@@ -18,6 +27,8 @@ class InterviewAudioTrack(MediaStreamTrack):
     kind = "audio"
 
     def __init__(self, track: MediaStreamTrack, session_id: uuid.UUID):
+        if not aiortc_available:
+            raise RuntimeError("aiortc or av library is not installed.")
         super().__init__()
         self.track = track
         self.session_id = session_id

@@ -1,8 +1,7 @@
 import uuid
 from datetime import datetime
-from sqlalchemy import MetaData, func
+from sqlalchemy import MetaData, func, Uuid
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
-from sqlalchemy.dialects.postgresql import UUID
 
 # Use a consistent naming convention for Alembic auto-generation
 POSTGRES_INDEXES_NAMING_CONVENTION = {
@@ -20,7 +19,7 @@ class Base(DeclarativeBase):
 class UUIDMixin:
     """Mixin to add UUID primary key and timestamp columns."""
     id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), primary_key=True, default=uuid.uuid4, index=True
+        Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4, index=True
     )
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
